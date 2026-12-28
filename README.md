@@ -8,6 +8,18 @@ A Windows performance overlay for desktop PCs and gaming handhelds such as the R
 
 ![Illustrated preview of dedicated and shared memory in the full overlay and F6 view, using sample values](docs/images/apu-memory.png)
 
+## Test in ROG Ally X (v1.4.1) Screenshot
+
+<table>
+<tr>
+  <td align="center" width="33%"><a href="docs/images/ally-x-full.jpg"><img src="docs/images/ally-x-full.jpg" alt="Over BikeCad v1.4.1 on ROG Ally X in Full telemetry mode" width="100%"></a><br><strong>Full telemetry</strong></td>
+  <td align="center" width="33%"><a href="docs/images/ally-x-compact.jpg"><img src="docs/images/ally-x-compact.jpg" alt="Over BikeCad v1.4.1 on ROG Ally X in Compact FPS (F5) mode" width="100%"></a><br><strong>Compact FPS (F5)</strong></td>
+  <td align="center" width="33%"><a href="docs/images/ally-x-graphs.jpg"><img src="docs/images/ally-x-graphs.jpg" alt="Over BikeCad v1.4.1 on ROG Ally X in Hardware graphs (F6) mode" width="100%"></a><br><strong>Hardware graphs (F6)</strong></td>
+</tr>
+</table>
+
+These photos show real gameplay from ROG Ally X tests. The handheld frame and background were recreated for the gallery. Click any image to view it at full size.
+
 ## What changed in 1.4.2
 
 On an AMD APU, a small dedicated memory reading tells only part of the story. **Full mode and F6 now report dedicated and shared GPU memory separately.** The full overlay has a meter for each pool.
