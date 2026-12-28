@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="232" height="64" viewBox="0 0 232 64">
+<title>Download Setup.exe</title>
+<defs><linearGradient id="bg" x2="1" y2="0.65"><stop stop-color="#cf2464"/><stop offset="1" stop-color="#a30e50"/></linearGradient></defs>
+<rect x="1" y="2" width="230" height="60" rx="12" fill="url(#bg)" stroke="#ee6996"/>
+<rect x="13" y="14" width="36" height="36" rx="9" fill="#fff" opacity=".12"/>
+<path d="M22 23h8v8h-8z M32 23h8v8h-8z M22 33h8v8h-8z M32 33h8v8h-8z" fill="white"/>
+<g font-family="Arial,DejaVu Sans,sans-serif" font-weight="bold"><text x="61" y="28" fill="#ffe0ec" font-size="10" letter-spacing="1.2">WINDOWS X64</text><text x="60" y="47" fill="white" font-size="17">Setup.exe</text></g>
+<path d="M204 22v13m-6-6 6 6 6-6m-14 9v4h16v-4" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>

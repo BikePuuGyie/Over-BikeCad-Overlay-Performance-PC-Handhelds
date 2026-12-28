@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="232" height="64" viewBox="0 0 232 64">
+<title>Download source.zip</title>
+<defs><linearGradient id="bg" x2="1" y2="0.65"><stop stop-color="#361e36"/><stop offset="1" stop-color="#1e1627"/></linearGradient></defs>
+<rect x="1" y="2" width="230" height="60" rx="12" fill="url(#bg)" stroke="#c56390"/>
+<rect x="13" y="14" width="36" height="36" rx="9" fill="#fff" opacity=".12"/>
+<path d="M26 26l-6 6 6 6m10-12 6 6-6 6m-3-15-4 18" stroke="#ff9bbb" fill="none" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<g font-family="Arial,DejaVu Sans,sans-serif" font-weight="bold"><text x="61" y="28" fill="#ffadcc" font-size="10" letter-spacing="1.2">SOURCE CODE</text><text x="60" y="47" fill="white" font-size="17">source.zip</text></g>
+<path d="M204 22v13m-6-6 6 6 6-6m-14 9v4h16v-4" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>
