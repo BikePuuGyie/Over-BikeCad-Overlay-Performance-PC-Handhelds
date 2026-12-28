@@ -1,0 +1,73 @@
+<Window x:Class="OverBikeCad.Dashboard" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+ xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" Title="Over BikeCad 1.4.2   •   Performance Dashboard"
+ Background="#1D111C" Foreground="#FFF5FA" FontFamily="./Assets/Fonts/#Chakra Petch, Segoe UI"
+ FontSize="14" Width="920" Height="626" WindowStartupLocation="CenterScreen">
+ <Window.Resources>
+  <Style TargetType="ComboBox"><Setter Property="Height" Value="30"/><Setter Property="Padding" Value="7,3"/><Setter Property="Foreground" Value="#271422"/><Setter Property="VerticalContentAlignment" Value="Center"/></Style>
+  <Style x:Key="Label" TargetType="TextBlock"><Setter Property="Foreground" Value="#E5BDD0"/><Setter Property="Margin" Value="0,10,0,4"/><Setter Property="FontSize" Value="12"/></Style>
+  <Style x:Key="Title" TargetType="TextBlock"><Setter Property="FontWeight" Value="Bold"/><Setter Property="FontSize" Value="19"/></Style>
+  <Style TargetType="Border" x:Key="Panel"><Setter Property="Background" Value="#32202F"/><Setter Property="Padding" Value="17,13"/><Setter Property="CornerRadius" Value="10"/><Setter Property="BorderBrush" Value="#544054"/><Setter Property="BorderThickness" Value="1"/></Style>
+ </Window.Resources>
+ <ScrollViewer HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Auto">
+ <Grid Margin="16" MinWidth="785" MinHeight="522">
+  <Grid.RowDefinitions><RowDefinition Height="44"/><RowDefinition/></Grid.RowDefinitions>
+  <DockPanel VerticalAlignment="Top">
+   <TextBlock Text="PERFORMANCE  /  DASHBOARD" DockPanel.Dock="Right" Foreground="#FF9CCA" FontWeight="SemiBold" VerticalAlignment="Center" FontSize="12"/>
+   <Border Background="#FA689D" CornerRadius="5" Width="25" Height="25" Margin="0,0,9,0"><TextBlock Text="B" FontSize="17" Foreground="#291421" FontWeight="Bold" HorizontalAlignment="Center"/></Border>
+   <TextBlock Style="{StaticResource Title}" Text="OVER BIKECAD   v1.4.2"/>
+  </DockPanel>
+  <Grid Grid.Row="1">
+   <Grid.ColumnDefinitions><ColumnDefinition Width="227"/><ColumnDefinition/></Grid.ColumnDefinitions>
+   <Border Style="{StaticResource Panel}">
+    <StackPanel>
+     <TextBlock Text="Game profiles" Style="{StaticResource Title}" Margin="0,0,0,12"/>
+     <ComboBox x:Name="Games" SelectionChanged="Choose"/>
+     <TextBlock Text="Target FPS    /    0 disables alerts" Style="{StaticResource Label}"/>
+     <TextBox x:Name="Target" MaxLength="4" Padding="7,4" Background="#20111C" Foreground="White" CaretBrush="White" BorderBrush="#815069"/>
+     <TextBlock Text="Overlay mode" Style="{StaticResource Label}"/>
+     <ComboBox x:Name="Mode"/>
+     <TextBlock Text="Size" Style="{StaticResource Label}"/>
+     <ComboBox x:Name="Scale"/>
+     <TextBlock Text="Position" Style="{StaticResource Label}"/>
+     <ComboBox x:Name="Position"/>
+     <Button Content="Save profile" Click="Save" Height="34" Margin="0,18,0,10" Background="#FF86B6" Foreground="#21101A" BorderThickness="0" FontWeight="Bold"/>
+     <TextBlock x:Name="Status" Foreground="#F0C2D9" FontSize="12" TextWrapping="Wrap"/>
+    </StackPanel>
+   </Border>
+   <Grid Grid.Column="1" Margin="12,0,0,0">
+    <Grid.RowDefinitions><RowDefinition Height="263"/><RowDefinition Height="12"/><RowDefinition/></Grid.RowDefinitions>
+    <Border Style="{StaticResource Panel}">
+     <StackPanel>
+      <DockPanel><Button Content="Refresh" DockPanel.Dock="Right" Click="Refresh" Padding="10,2" Foreground="#F5CBDF" Background="#523045" BorderThickness="0"/>
+       <TextBlock Text="Benchmark comparison" Style="{StaticResource Title}"/></DockPanel>
+      <Grid Margin="0,12,0,12">
+       <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition/></Grid.ColumnDefinitions>
+       <DockPanel Margin="0,0,6,0"><TextBlock Text="A  " VerticalAlignment="Center" Foreground="#FF81B7" FontWeight="Bold"/><ComboBox x:Name="First" SelectionChanged="Compare"/></DockPanel>
+       <DockPanel Grid.Column="1" Margin="6,0,0,0"><TextBlock Text="B  " VerticalAlignment="Center" Foreground="#6DEBC1" FontWeight="Bold"/><ComboBox x:Name="Second" SelectionChanged="Compare"/></DockPanel>
+      </Grid>
+      <StackPanel x:Name="Bars"/>
+     </StackPanel>
+    </Border>
+    <Border Grid.Row="2" Style="{StaticResource Panel}">
+     <DockPanel>
+      <TextBlock DockPanel.Dock="Top" Text="Gaming history" Style="{StaticResource Title}" Margin="0,0,0,8"/>
+      <TextBlock DockPanel.Dock="Bottom" x:Name="Summary" Foreground="#DCB0C9" FontSize="12" Margin="0,6,0,0"/>
+      <DataGrid x:Name="History" AutoGenerateColumns="False" IsReadOnly="True" CanUserResizeRows="False" CanUserSortColumns="False"
+       Background="#281725" Foreground="#FFF4FA" RowBackground="#281725" AlternatingRowBackground="#372132"
+       BorderThickness="0" RowHeight="29" FontSize="12" GridLinesVisibility="None" HeadersVisibility="Column">
+       <DataGrid.ColumnHeaderStyle><Style TargetType="DataGridColumnHeader"><Setter Property="Background" Value="#542B44"/><Setter Property="Foreground" Value="#FFD0E4"/><Setter Property="Padding" Value="3,5"/></Style></DataGrid.ColumnHeaderStyle>
+       <DataGrid.Columns>
+        <DataGridTextColumn Header="Game" Binding="{Binding Game}" Width="*"/>
+        <DataGridTextColumn Header="Started" Binding="{Binding When}" Width="105"/>
+        <DataGridTextColumn Header="Play time" Binding="{Binding Duration}" Width="75"/>
+        <DataGridTextColumn Header="Avg FPS" Binding="{Binding Average}" Width="65"/>
+        <DataGridTextColumn Header="GPU peak" Binding="{Binding Temperature}" Width="70"/>
+       </DataGrid.Columns>
+      </DataGrid>
+     </DockPanel>
+    </Border>
+   </Grid>
+  </Grid>
+ </Grid>
+ </ScrollViewer>
+</Window>
