@@ -1,158 +1,100 @@
-# 🚀 OVER BIKECAD v1.0.2 — Real-Time PC & Handheld Performance Overlay
+# Over BikeCad 1.4.2
 
-> **Lightweight, frosted rose-pink acrylic telemetry overlay** engineered for Windows PCs and Gaming Handhelds (**ROG Ally, Legion Go, Steam Deck on Windows**). Built on native ETW frame tracing and LibreHardwareMonitor with near-zero FPS overhead.
+A Windows performance overlay for desktop PCs and gaming handhelds such as the ROG Ally X. Monitor frame times, see how much RAM the GPU is using, and compare two runs of the same game without leaving your desktop.
 
----
+**[Download the Windows x64 installer](https://github.com/BikePuuGyie/Over-BikeCad-Overlay-Performance-PC-Handhelds/releases/download/v1.4.2/overbikecadv1-4-2.exe)** · [Release notes](https://github.com/BikePuuGyie/Over-BikeCad-Overlay-Performance-PC-Handhelds/releases/tag/v1.4.2) · [Hotkeys](#hotkeys) · [Build from source](#build-from-source)
 
-## ✨ What's New in v1.0.2
+![Illustrated preview of dedicated and shared memory in the full overlay and F6 view, using sample values](docs/images/apu-memory.png)
 
-* 📊 **New F6 Hardware Graph Mode:** Live landscape sparkline graphs for **CPU, GPU/VRAM, RAM, PSU Total Power, and Storage (NVMe/SSD/HDD)** with color-coded health thresholds (**Green / Yellow / Red**).
-* 🧠 **System Health & Maintenance Advisor:** Automatically detects thermal throttling risks, slow HDD asset streaming bottlenecks, single-thread CPU limits, and high memory pressure.
-* 🌸 **Refined Clear Rose-Pink Glass UI:** Enhanced frosted acrylic blur tint with crisp contrast for bright and dark in-game scenes.
-* 🎛️ **Full Tray & Hotkey Control:** Instant switching between **Full Overlay**, **F5 Compact Pill**, and **F6 Hardware Graph** modes.
+## What changed in 1.4.2
 
----
+On an AMD APU, a small dedicated memory reading tells only part of the story. **Full mode and F6 now report dedicated and shared GPU memory separately.** The full overlay has a meter for each pool.
 
-## 🖼️ v1.0.2 Modes Showcase
+| Reading | What it means |
+| --- | --- |
+| Dedicated VRAM | Memory in use against the GPU's dedicated capacity, including system memory reserved for graphics. The bar now scales correctly below 1 GB. |
+| Shared GPU Memory | System RAM currently used by the GPU against the sharing limit. The limit is not RAM already occupied. |
+| Game • Dedicated / Shared | Two usage values for the detected game process. The second number is shared usage, not a limit. |
+| Windows budget | The overlay process's local DXGI budget, separate from physical capacity. |
 
-### 📊 1. Hardware & Landscape Graph Mode (`F6`)
-<img src="./assets/ss_ob1.JPG" alt="OVER BIKECAD v1.0.2 Hardware Graph Mode" width="720"/>
+The app matches Windows GPU memory counters to the selected adapter and physical node 0. It uses DXGI for capacity, displays 1024-based GB, and shows **—** when a counter is unavailable. Missing game values no longer fall back to adapter-wide totals.
 
-* Tracks **CPU (Cores/Threads, Temp, Wattage)**, **GPU & VRAM**, **RAM Speed & Usage**, **Total System Power (PSU)**, and **Storage Read/Write Speeds** in real time.
-### 🎮 2. Full Telemetry & Graphics Pipeline Overlay
-<img src="./assets/ss_ob2.JPG" alt="OVER BIKECAD v1.0.2 Full Overlay Detail" width="720"/>
+To check a reading on your handheld, open **Task Manager → Performance → GPU** and compare the same adapter in the same scene. Refresh timing, rounding and driver support can affect readings. On multi-GPU systems the overlay selects the hardware adapter with the most dedicated video memory, which may differ from the game's GPU.
 
-* Displays **Live FPS, Frame-Time Graph, 1% / 0.1% Lows**, **CPU/GPU Temps & Wattage**, **Game vs. System VRAM split**, and active **Graphics Pipeline** (**DLSS / FSR / XeSS, Frame Gen, Ray Tracing, Reflex / Anti-Lag 2**).
+## Install or upgrade
 
----
+1. Use Windows 10 version 2004 or later, or Windows 11, on x64. Download **overbikecadv1-4-2.exe** from [Releases](https://github.com/BikePuuGyie/Over-BikeCad-Overlay-Performance-PC-Handhelds/releases).
+2. If upgrading, right-click the tray icon and choose **Exit**. Run the installer and keep the detected folder. No separate .NET installation is needed.
+3. Launch Over BikeCad and open a game. Administrator access is requested for ETW frame tracing. Borderless windowed mode is recommended. Use the tray menu if a game reserves a hotkey.
 
-### ⚡ 3. Minimal Compact Pill Mode (`F5`)
-<img src="./assets/ss_ob3.JPG" alt="OVER BIKECAD v1.0.2 Compact Pill Mode" width="720"/>
+The installer is unsigned. Check its SHA-256 against the [release notes](docs/RELEASE-v1.4.2.md) before running it.
 
-* Ultra-clean floating **FPS + Frame Generation** indicator for distraction-free gameplay on handhelds and monitors.
+```powershell
+Get-FileHash .\overbikecadv1-4-2.exe -Algorithm SHA256
+```
 
----
+## Hotkeys
 
-## ⌨️ Hotkeys & Quick Controls
+| Shortcut | Action |
+| --- | --- |
+| **F5** | Switch between full telemetry and the compact rectangle. From graphs, return to full mode. |
+| **F6** | Toggle CPU, GPU, RAM, power and storage graphs with System Health Advisor. Press again to return. |
+| **F7** | Start recording after FPS appears. Press again to stop and export TXT and CSV. |
+| **F11** or **Ctrl + Shift + F11** | Cycle 0.5×, 1× and 1.5×. Oversized layouts shrink to fit. |
+| **F12** | Unlock dragging. Press again to lock the overlay. |
+| **Ctrl + Shift + F12** | Cycle screen corners. |
+| **Ctrl + Shift + F10** | Show or hide the overlay. |
+| **Right-click the tray icon** | Open Performance Dashboard, configure the overlay, open reports or exit. |
 
-| Shortcut | Action | Description |
-| :--- | :--- | :--- |
-| **`F5`** | **Compact Mode** | Toggle between Full Overlay and Mini FPS Pill |
-| **`F6`** | **Graph Mode** | Switch to live CPU / GPU / RAM / PSU / Storage Graphs |
-| **`F11`** | **Overlay Scale** | Cycle overlay size (`1x` Normal / `2x` Handheld Large) |
-| **`F12`** | **Position / Drag** | Cycle screen corners or unlock to drag anywhere |
-| **`Ctrl + Shift + F10`** | **Show / Hide** | Instantly toggle overlay visibility in-game |
+## Compare two runs
 
-# Over-BikeCad-Overlay-Performance_PC_Handhelds
-This is a performance overlay I created for PC (Windows) & Handhelds gaming devices users. It is version 1.0.0, the initial release. Named "Over BikeCad," it is designed to be convenient and easy to use.
-# 📊 Over-BikeCad-Overlay-Performance_PC_Handhelds_Real-Time Gaming Performance Overlay
+Record the same scene twice with **F7**, changing one setting between runs. Open **Tray → Performance Dashboard**, select the game, then choose runs A and B. A higher average alongside lower 1% lows can mean faster rendering with more noticeable hitches.
 
-**Over-BikeCad-Overlay-Performance** is a lightweight, sleek, and customizable real-time performance monitoring overlay built with C#/.NET 8 for Windows PCs and handheld gaming devices (such as ROG Ally, Legion Go, etc.). It automatically detects active games and displays essential FPS, frame time, hardware utilization, and graphics pipeline metrics right on top of your screen without interrupting your gameplay.
+![Dashboard illustration with example profiles, two benchmark runs, and gaming history](docs/images/dashboard.png)
 
----
+*Both illustrations use sample data. They show how to read the interface and are not device benchmark results.*
 
-## 📸 Screenshots
+<details>
+<summary>Earlier in-game screenshots · v1.0.2</summary>
 
-### ✨ v1.0.1 (Clear Pink Glass UI & Compact Mode)
+These archived screenshots show the previous layout, before the GPU memory split and rectangular compact mode.
 
-| Full Telemetry Overlay | Compact Pill Mode (`F5`) | System Tray Controls |
-| :---: | :---: | :---: |
-| ![Overlay v1.0.1](assets/overlay_v101.png.JPG)|![Compact Mode v1.0.1](https://github.com/BikePuuGyie/Over-BikeCad-Overlay-Performace_PC-/blob/main/assets/%20compact_v101.png.JPG)| ![System Tray v1.0.1](assets/tray_v101.png.JPG) |
+| Full overlay | Compact (F5) | Hardware graphs (F6) |
+| --- | --- | --- |
+| ![Archived full overlay](https://raw.githubusercontent.com/BikePuuGyie/Over-BikeCad-Overlay-Performance-PC-Handhelds/main/assets/ss_ob2.JPG) | ![Archived compact mode](https://raw.githubusercontent.com/BikePuuGyie/Over-BikeCad-Overlay-Performance-PC-Handhelds/main/assets/ss_ob3.JPG) | ![Archived hardware graphs](https://raw.githubusercontent.com/BikePuuGyie/Over-BikeCad-Overlay-Performance-PC-Handhelds/main/assets/ss_ob1.JPG) |
 
-## 🔍 Smart Bottleneck & Stutter Diagnostics
+</details>
 
-Stop guessing why your FPS drops or stutters. **OVER BIKECAD** analyzes real-time CPU thread saturation, GPU load, and frame-time spikes to tell you **exactly what is limiting your performance**—and how to fix it.
+## Other additions since 1.0.2
 
-### ⚠️ Single-Thread CPU Bottleneck Detection
-<img src="./assets/cpu-bottleneck.JPG" alt="CPU Bottleneck Detection" width="420"/>
+| Feature | How to use it |
+| --- | --- |
+| Game profiles | Save the target FPS, scale, mode and position for each executable. |
+| Frame pacing | Read the 0–100 consistency score alongside FPS, the frame-time graph, 1% and 0.1% lows, and the longest recent frame. A steady low frame rate can still score well. |
+| Handheld efficiency | Check battery time and FPS per watt. The app uses discharge power when available. An approximate value marked ≈ uses available CPU/GPU sensors, which may overlap on APUs. |
+| Gaming history | Review up to 300 recent sessions with play time, average FPS and peak GPU temperature. |
+| Visibility and targets | Enable desktop auto-hide or set a silent 1–1000 FPS alert. Set the target to 0 to disable it. |
+| Clear rose glass | A blur-free overlay with Chakra Petch lettering, a rectangular compact mode and a smaller handheld scale. |
+| Tray cleaner | Close games first. This clears accessible DirectX shader cache files and trims the overlay's own working set. Shaders may recompile on the next launch. |
 
-* **Detects hidden CPU limits** even when overall CPU usage looks low (`23%` total, but **Max thread hits 92%**), advising you to lower crowd, traffic, or physics settings.
+**Graphics Pipeline** shows upscaler, frame generation, ray tracing, neural rendering and low-latency indicators. These are estimates based on loaded modules and frame cadence. Protected games may hide details. Generated FPS can be overestimated if generated frames are already counted. The color indicator reflects frame pacing, not measured input latency.
 
----
+**Local files** — Reports go to `Documents\Over BikeCad\Benchmarks`. Settings and session history stay in `%APPDATA%\OverBikeCad`. Updates are manual.
 
-### ⚡ Shader & Asset Stutter Diagnostics
-<img src="./assets/stutter.JPG" alt="Stutter Detection" width="420"/>
+## Build from source
 
-* **Catches micro-stutters** (`722.5 ms` spike) even at a locked `120 FPS`, pinpointing shader compilation or asset streaming issues.
+Install the .NET 8 x64 SDK and NSIS 3.11 on Windows. From the repository root, run the following in PowerShell.
 
----
+```powershell
+.\build-nsis.ps1
+```
 
-### ✨ What It Tracks in Real Time:
-* **True Bottleneck Analysis:** Separates GPU limits, multi-core usage, and single-thread bottlenecks (`Max thread`).
-* **Frame-Time Consistency:** Live frame-time graph with `1% low`, `0.1% low`, and `Longest (1m)` spike tracking.
-* **Memory & Pipeline Breakdown:** Splits **Game VRAM** vs. **System/Other VRAM**, plus active upscalers, frame generation, and power draw (`W`).
+The first build restores NuGet packages. The script publishes the self-contained app to `publish` and creates `dist\overbikecadv1-4-2.exe`. For an alternative Inno Setup 6.3+ build, use `.\build.ps1`. The downloadable installer uses NSIS.
 
----
+The [WPF source](src/OverBikeCad.csproj) uses ETW, LibreHardwareMonitor, Windows performance counters and Vortice.DXGI. See [GPU counters](src/Metrics/GpuMemory.cs) and [sampling](src/Metrics/SystemMonitor.cs).
 
-### 📦 v1.0.0 (Initial Release)
+## Feedback and licensing
 
-| Performance Overlay UI | System Tray Controls |
-| :---: | :---: |
-| ![Overlay v1.0.0](assets/overlay_preview.png.jpg) | ![System Tray v1.0.0](assets/tray_menu.png.jpg) |
+[Report an issue](https://github.com/BikePuuGyie/Over-BikeCad-Overlay-Performance-PC-Handhelds/issues) with the app version, Windows build, GPU, driver version and steps to reproduce. For memory reports, include the matching Task Manager view and hide personal information.
 
-## ✨ Why Gamers Love OVER BIKECAD
-
-> **The Smartest Real-Time Gaming Overlay for Windows PC & Handhelds!** 🚀🔥💻
-
-* **Zero FPS Drop:** 🚀 Built with ultra-lightweight native telemetry—zero impact on your gameplay.
-* **Smart Bottleneck Detection:** 📊 Tells you immediately whether your GPU, a single CPU thread, or VRAM is holding you back.
-* **True Frame Gen & Pipeline Detection:** 📈 Shows real base FPS vs. generated FPS (`2× FG`), plus active Upscaler (DLSS/FSR/XeSS), Ray Tracing, and Reflex/Anti-Lag status.
-* **Full Hardware & Handheld Telemetry:** ⚙️ Live Frame-Time graph, `1%` & `0.1%` lows, CPU/GPU Temps (`°C`), Wattage (`W`), and Battery `%` for ROG Ally / Legion Go.
-* **Clear Pink Glass UI + `F5` Compact Mode:** 💎 Sleek see-through acrylic design—press `F5` anytime to switch between full stats and a minimal FPS pill bar!
-
-## ✨ Key Features
-
-* **🎯 Smart Window Detection:** Automatically detects when a game is running and dynamically follows the active foreground window.
-* **⚡ Advanced FPS & Frame Time Metrics:**
-  * Real-time **FPS** counter with live frame-time graph.
-  * **1% Low**, **0.1% Low**, and **Longest Frame Time (last minute)** tracking to spot micro-stutters.
-* **🖥️ Detailed Hardware & Memory Monitoring:**
-  * **GPU & CPU Usage** percentages with visual progress bars.
-  * **Busiest Thread** load tracking.
-  * **RAM Breakdown:** Separates **Game RAM** vs. total **System RAM**.
-  * **VRAM Breakdown:** Shows **Game VRAM** vs. **Other Apps** against your **Windows VRAM Budget**.
-* **🎮 Graphics Pipeline Detection:**
-  * Automatically detects active **Upscaler** (FSR/DLSS/XeSS), **Frame Generation**, **Ray Tracing**, **Neural Rendering**, and **Low Latency** modes.
-* **🖱️ Unobtrusive & Customizable UI:**
-  * CPU/GPU Temp (°C), Wattage (W), and Battery %.
-  * Semi-transparent, modern dark-glass aesthetic.
-  * System tray integration for quick access to visibility, sizing, positioning, and drag-lock toggles.
-
----
-
-## ⌨️ Hotkeys & Controls
-
-Control the overlay seamlessly while in-game using global keyboard shortcuts or via the **System Tray icon** (right-click the icon in your Windows taskbar):
-
-| Action | Shortcut | System Tray Option |
-| :--- | :--- | :--- |
-| **Show / Hide Overlay** | `Ctrl + Shift + F10` | `Show / hide` |
-| **Cycle Overlay Size** | `Ctrl + Shift + F11` (or `F11`) | `1x / 2x` |
-| **Change Screen Position** | `Ctrl + Shift + F12` | `Position` |
-| **Move / Drag Overlay** | `F12` | `Unlock to drag` |
-| **Close Application** | — | `Exit` |
-| **Toggle Compact / Full Mode** | F5 | Compact Mode (FPS + FG) |
----
-
-## 🚀 Installation & How to Use
-
-You can run the Setup.exe Windows executable directly:
-
-1. **Download:** Go to the [**Releases**](../../releases) page and download the latest `.exe` file.
-2. **Bypass Windows SmartScreen (First Launch):**
-   * Because this is an independent open-source tool without a paid Microsoft certificate, Windows Defender SmartScreen may show a *"Windows protected your PC"* pop-up.
-   * Click **`More info`**, then click **`Run anyway`** to proceed.
-3. **Run as Administrator (Required):**
-   * Right-click the `.exe` file and select **`Run as administrator`**.
-   * *Note: Administrator privileges are required so the overlay can stay on top of full-screen games and read low-level hardware/GPU metrics accurately.*
-4. **Play:** Launch any game—the overlay will automatically detect it and start tracking performance!
-
----
-
-## 🤝 Contributing & Feedback
-
-Contributions, bug reports, and feature requests are welcome! Feel free to open an **Issue** or submit a **Pull Request** if you have ideas to make **Over BikeCad** even better.
-
-## 📄 License
-
-This project is licensed under the **MIT License** — see the [LICENSE](LICENSE) file for details.
+Over BikeCad is published by BikePuuGyie under the [MIT License](LICENSE). [Chakra Petch](src/Assets/Fonts/OFL.txt) and [third-party dependencies](THIRD-PARTY.md) retain their own licenses.
