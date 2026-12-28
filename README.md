@@ -2,7 +2,9 @@
 
 A Windows performance overlay for desktop PCs and gaming handhelds such as the ROG Ally X. Monitor frame times, see how much RAM the GPU is using, and compare two runs of the same game without leaving your desktop.
 
-**[Download the Windows x64 installer](https://github.com/BikePuuGyie/Over-BikeCad-Overlay-Performance-PC-Handhelds/releases/download/v1.4.2/overbikecadv1-4-2.exe)** · [Release notes](https://github.com/BikePuuGyie/Over-BikeCad-Overlay-Performance-PC-Handhelds/releases/tag/v1.4.2) · [Hotkeys](#hotkeys) · [Build from source](#build-from-source)
+[![Download Setup.exe for Windows x64](docs/images/setup.svg)](https://github.com/BikePuuGyie/Over-BikeCad-Overlay-Performance-PC-Handhelds/releases/download/v1.4.2/overbikecadv1-4-2.exe) [![Download source.zip](docs/images/source.svg)](https://github.com/BikePuuGyie/Over-BikeCad-Overlay-Performance-PC-Handhelds/releases/download/v1.4.2/source.zip)
+
+[Release notes](https://github.com/BikePuuGyie/Over-BikeCad-Overlay-Performance-PC-Handhelds/releases/tag/v1.4.2) · [Hotkeys](#hotkeys) · [Build from source](#build-from-source)
 
 ![Illustrated preview of dedicated and shared memory in the full overlay and F6 view, using sample values](docs/images/apu-memory.png)
 
